@@ -1,0 +1,8 @@
+/* responsive.css — Otimização e layouts para dispositivos móveis, tablets e suporte para a diretiva prefers-reduced-motion do sistema operacional */
+
+/*
+  RESERVA DE DESIGN:
+  - Reposicionar painel lateral para um formato bottom-sheet em telas mobile (max-width: 768px).
+  - Reduzir tamanhos de fontes e espaçamentos do HUD da navegação.
+  - Implementar suporte estrito para prefers-reduced-motion desabilitando transições e limitando partículas para acessibilidade.
+*/

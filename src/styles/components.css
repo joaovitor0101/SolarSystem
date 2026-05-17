@@ -1,0 +1,503 @@
+/* components.css — Estilos individuais para componentes de UI (barra de navegação, painel lateral do planeta, rótulos textuais de planetas, tela de carregamento e botão de áudio) */
+
+/* ==========================================================================
+   1. TELA DE CARREGAMENTO (LOADING SCREEN)
+   ========================================================================== */
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--void);
+  z-index: var(--z-loading, 100);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+#loading-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+#loading-icon {
+  filter: drop-shadow(0 0 16px rgba(255, 143, 0, 0.4));
+}
+
+#loading-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--ui-text-dim);
+  text-transform: uppercase;
+  animation: pulseText 2s infinite ease-in-out;
+}
+
+#loading-bar {
+  width: 240px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+#loading-progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #FFA000);
+  box-shadow: 0 0 8px var(--accent);
+  transition: width 0.3s ease-out;
+}
+
+#loading-percent {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  font-weight: bold;
+}
+
+@keyframes pulseText {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+
+/* ==========================================================================
+   2. BARRA DE NAVEGAÇÃO LATERAL (PLANET NAV)
+   ========================================================================== */
+#planet-nav {
+  position: fixed;
+  left: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-nav, 30);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  color: var(--ui-text-dim);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 8px;
+}
+
+.nav-planets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-planet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 0;
+  outline: none;
+  text-align: left;
+}
+
+.nav-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--ui-text-dim);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-name {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ui-text-dim);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+/* Efeitos hover e ativo na navegação lateral */
+.nav-planet:hover .nav-name,
+.nav-planet.nav-active .nav-name {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--star-white);
+}
+
+.nav-planet:hover .nav-dot {
+  background-color: var(--star-white);
+  box-shadow: 0 0 6px var(--star-white);
+}
+
+.nav-planet.nav-active .nav-dot {
+  background-color: var(--accent);
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+
+/* ==========================================================================
+   3. RÓTULOS DOS PLANETAS EM TELA (PLANET LABELS)
+   ========================================================================== */
+#planet-labels {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--z-labels, 10);
+  pointer-events: none;
+}
+
+.planet-label {
+  position: absolute;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ui-text-dim);
+  white-space: nowrap;
+  transition: opacity 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.label-name {
+  color: var(--star-white);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 12px rgba(232, 234, 246, 0.4);
+}
+
+.label-hint {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--accent);
+  opacity: 0.8;
+  letter-spacing: 0.1em;
+}
+
+/* Linha conectora futurista */
+.label-line {
+  position: absolute;
+  top: 50%;
+  left: -24px;
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  transform-origin: right center;
+  opacity: 0.7;
+}
+
+
+/* ==========================================================================
+   4. PAINEL LATERAL DE PROJETOS (PLANET PANEL)
+   ========================================================================== */
+#planet-panel {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) translateX(120%);
+  width: clamp(290px, 28vw, 390px);
+  max-height: 85vh;
+  padding: 44px 38px;
+  background: rgba(2, 8, 24, 0.75);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 16px 0 0 16px;
+  z-index: var(--z-panel, 20);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5), 
+              inset 1px 1px 0 rgba(255, 255, 255, 0.05);
+  overflow-y: auto;
+  scrollbar-width: none; /* Esconde scrollbar no Firefox */
+}
+
+#planet-panel::-webkit-scrollbar {
+  display: none; /* Esconde scrollbar no Chrome/Safari */
+}
+
+/* Classe utilitária para controle de visibilidade */
+.panel-hidden {
+  pointer-events: none;
+}
+
+#panel-content {
+  display: flex;
+  flex-direction: column;
+}
+
+#panel-category {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.9;
+  font-weight: 600;
+}
+
+#panel-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 300;
+  color: var(--star-white);
+  margin: 12px 0 20px;
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 16px rgba(232, 234, 246, 0.2);
+}
+
+#panel-description {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--ui-text-dim);
+  margin-bottom: 28px;
+  text-align: justify;
+}
+
+#panel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.panel-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  color: var(--ui-text-dim);
+  transition: all 0.3s ease;
+}
+
+.panel-tag:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--star-white);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+#panel-link {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 143, 0, 0.25);
+  padding-bottom: 4px;
+  margin-bottom: 36px;
+  transition: all 0.3s ease;
+}
+
+#panel-link:hover {
+  border-bottom-color: var(--accent);
+  color: var(--star-white);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+/* Dados astronômicos estilizados */
+#panel-astronomy {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#panel-planet-name,
+#panel-moons {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ui-text-dim);
+}
+
+#panel-planet-name {
+  color: var(--star-white);
+}
+
+
+/* ==========================================================================
+   5. BOTÃO DE TOGGLE DE ÁUDIO & ELEMENTOS DE SCROLL
+   ========================================================================== */
+#audio-toggle {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: var(--z-nav, 30);
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ui-border, rgba(255, 255, 255, 0.08));
+  border-radius: 50%;
+  background: var(--ui-glass, rgba(2, 8, 24, 0.5));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, opacity 0.3s, background-color 0.3s, transform 0.3s;
+  outline: none;
+}
+
+#audio-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--ui-text-dim, rgba(232, 234, 246, 0.6));
+  fill: none;
+  stroke-width: 1.5;
+  transition: stroke 0.3s;
+}
+
+#audio-toggle:hover {
+  border-color: var(--accent, #FF8F00);
+  transform: scale(1.05);
+}
+
+#audio-toggle:hover svg {
+  stroke: var(--star-white, #E8EAF6);
+}
+
+/* Controle dinâmico das ondas e linha cruzada do SVG via CSS */
+#audio-toggle .audio-mute-line {
+  display: none;
+}
+
+#audio-toggle.muted .audio-wave {
+  display: none;
+}
+
+#audio-toggle.muted .audio-mute-line {
+  display: inline;
+}
+
+#scroll-hint {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-labels, 10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  color: var(--ui-text-dim);
+  animation: floatHint 3s infinite ease-in-out;
+}
+
+#scroll-arrow {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(180deg, var(--ui-text-dim), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+#scroll-arrow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--accent);
+  animation: scrollLine 2s infinite cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes floatHint {
+  0%, 100% { transform: translate(-50%, 0); opacity: 0.6; }
+  50% { transform: translate(-50%, -6px); opacity: 1; }
+}
+
+@keyframes scrollLine {
+  0% { transform: translateY(-100%); }
+  80%, 100% { transform: translateY(200%); }
+}
+
+/* ==========================================================================
+   6. LETREIRO ANIMADO (MAIN TITLE)
+   ========================================================================== */
+#main-title-container {
+  position: fixed;
+  top: 40px;
+  left: 0;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: var(--z-labels, 10);
+  pointer-events: none;
+}
+
+#main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--star-white);
+  text-transform: uppercase;
+  margin-right: -0.25em; /* Compensa o espaço extra à direita final */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-letters span {
+  display: inline-block;
+  opacity: 0; /* GSAP irá animar */
+  letter-spacing: 0.5em; /* Spread inicial exagerado */
+}
+
+.title-line-left,
+.title-line-right {
+  display: inline-block;
+  width: 0; /* GSAP irá animar para 60px */
+  height: 1px;
+  vertical-align: middle;
+  opacity: 0;
+}
+
+.title-line-left {
+  background: linear-gradient(to left, rgba(255, 200, 100, 0.6), transparent);
+  margin-right: 16px;
+}
+
+.title-line-right {
+  background: linear-gradient(to right, rgba(255, 200, 100, 0.6), transparent);
+  margin-left: 16px;
+}

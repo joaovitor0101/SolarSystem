@@ -1,0 +1,24 @@
+{
+  "name": "solaris",
+  "version": "1.0.0",
+  "description": "Portfólio espacial — sistema solar interativo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.165.0",
+    "gsap": "^3.12.5",
+    "howler": "^2.2.4",
+    "three-nebula": "^9.0.4",
+    "lil-gui": "^0.19.2",
+    "stats.js": "^0.17.0"
+  },
+  "devDependencies": {
+    "vite": "^5.3.1",
+    "@types/three": "^0.165.0"
+  }
+}

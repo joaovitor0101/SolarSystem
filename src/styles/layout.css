@@ -1,0 +1,35 @@
+/* layout.css — Configurações de posicionamento do body, contêiner de canvas WebGL, e a camada da UI (#ui-layer) */
+
+#solar-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--z-canvas, 0);
+  pointer-events: none;
+}
+
+#ui-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--z-labels, 10);
+  pointer-events: none; /* Permite rolar a página clicando e arrastando sobre a UI vazia */
+}
+
+/* Habilita eventos apenas para elementos interativos da UI */
+#planet-nav, 
+#planet-panel, 
+#audio-toggle, 
+#loading-screen {
+  pointer-events: auto;
+}
+
+/* Oculta barras de scroll nativas no container mas permite que o scroll aconteça */
+body {
+  overflow-y: scroll; /* Força scroll vertical */
+  overflow-x: hidden;
+}

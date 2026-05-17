@@ -1,0 +1,78 @@
+/* SOLARIS — Main Stylesheet
+   Centraliza variáveis, reset de layout e importa módulos específicos */
+
+@import './typography.css';
+@import './layout.css';
+@import './components.css';
+@import './animations.css';
+@import './responsive.css';
+
+:root {
+  /* Cores base */
+  --void: #000005;
+  --deep-space: #020818;
+  --star-white: #E8EAF6;
+  --sun-core: #FFF176;
+  --sun-corona: #FF8F00;
+
+  /* Planetas — cores base (texturas procedurais vão sobrepor) */
+  --mercury: #9E9E9E;
+  --venus: #D4A053;
+  --earth: #1565C0;
+  --mars: #BF360C;
+  --jupiter: #D4894A;
+  --saturn: #C8A96E;
+  --uranus: #80DEEA;
+  --neptune: #1A237E;
+
+  /* UI */
+  --ui-glass: rgba(255, 255, 255, 0.04);
+  --ui-border: rgba(255, 255, 255, 0.08);
+  --ui-text: rgba(232, 234, 246, 0.85);
+  --ui-text-dim: rgba(232, 234, 246, 0.35);
+  --accent: #FF8F00;
+
+  /* Tipografia */
+  --font-display: 'Cinzel', serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Z-index layers */
+  --z-canvas: 0;
+  --z-labels: 10;
+  --z-panel: 20;
+  --z-nav: 30;
+  --z-loading: 100;
+}
+
+/* Reset básico universal */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--void);
+  color: var(--ui-text);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+
+/* Esconde barras de scroll nativas mas permite o scrolling do GSAP */
+body::-webkit-scrollbar {
+  display: none;
+}
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
