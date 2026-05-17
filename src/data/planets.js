@@ -143,7 +143,8 @@ export const PLANETS_DATA = [
         orbitSpeed: 0.8,
         color: '#BDBDBD',
         textureStyle: 'rocky',
-        implemented: false,  // ← mudar para true na Fase 2
+        implemented: true,  // Habilitado para renderizar
+        modelPath: '/models/moon.glb',  // Caminho do modelo GLB da Lua
       }
     ],
   },
