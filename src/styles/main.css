@@ -68,11 +68,36 @@ body {
 }
 
 
-/* Esconde barras de scroll nativas mas permite o scrolling do GSAP */
-body::-webkit-scrollbar {
-  display: none;
+/* Barra de Scroll customizada e premium para o Solaris */
+::-webkit-scrollbar {
+  width: 10px; /* Largura perfeita, nem muito larga nem muito fina */
+  height: 10px;
 }
-body {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+::-webkit-scrollbar-track {
+  background: rgba(2, 8, 24, 0.4); /* Fundo espacial translúcido */
+  border-left: 1px solid rgba(255, 255, 255, 0.05); /* Divisor sutil */
+  backdrop-filter: blur(4px); /* Desfoque de fundo */
+  -webkit-backdrop-filter: blur(4px);
 }
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 143, 0, 0.35), rgba(255, 80, 0, 0.65)); /* Gradiente neon */
+  border-radius: 5px;
+  border: 2px solid transparent; /* Espaço para efeito de pílula flutuante */
+  background-clip: padding-box;
+  box-shadow: inset 0 0 6px rgba(255, 143, 0, 0.2);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent), #FF6F00); /* Brilha ao passar o mouse */
+  box-shadow: inset 0 0 10px rgba(255, 143, 0, 0.5), 0 0 12px var(--accent);
+}
+
+/* Suporte específico para o Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 143, 0, 0.5) rgba(2, 8, 24, 0.4);
+}
+

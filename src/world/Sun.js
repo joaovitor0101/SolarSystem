@@ -97,7 +97,7 @@ export function createSun(scene) {
 
   // Carrega o modelo 3D do Sol
   const loader = new GLTFLoader();
-  loader.load('/models/sun.glb', (gltf) => {
+  loader.load('/models/sun3d.glb', (gltf) => {
     const sunModel = gltf.scene;
 
     // Centraliza e ajusta a escala
@@ -132,15 +132,19 @@ export function createSun(scene) {
         const mats = Array.isArray(node.material) ? node.material : [node.material];
         mats.forEach(mat => {
           if (mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial) {
+            mat.metalness = 0.0; // Estrelas não são metálicas!
+            mat.roughness = 0.5;
             mat.emissive = new THREE.Color(SOLAR_SYSTEM_CONFIG.sunColor || '#FFF176');
-            mat.emissiveIntensity = 0.15; // Reduzido para revelar a textura do GLB
+            mat.emissiveIntensity = 2.0; // Brilho emissivo glorioso de estrela!
             mat.needsUpdate = true;
           } else if (mat.isMeshBasicMaterial) {
              const newMat = new THREE.MeshStandardMaterial({
                 color: mat.color ? mat.color.clone() : new THREE.Color(SOLAR_SYSTEM_CONFIG.sunColor),
                 map: mat.map || null,
                 emissive: new THREE.Color(SOLAR_SYSTEM_CONFIG.sunColor),
-                emissiveIntensity: 0.15,
+                emissiveIntensity: 2.0, // Alta intensidade de emissão
+                metalness: 0.0,
+                roughness: 0.5
              });
              node.material = newMat;
              mat.dispose();
@@ -160,7 +164,7 @@ export function createSun(scene) {
     mesh.add(wrapper);
     console.log('[Sun] ✅ Modelo GLB do Sol carregado com sucesso!');
   }, undefined, (error) => {
-    console.warn('[Sun] ❌ Falha ao carregar sun.glb, usando sol procedural:', error);
+    console.warn('[Sun] ❌ Falha ao carregar sun3d.glb, usando sol procedural:', error);
   });
   // 4. Luz Solar Centralizada (PointLight primária do sistema)
   const lightIntensity = SOLAR_SYSTEM_CONFIG.sunLightIntensity || 2.5;

@@ -133,10 +133,36 @@ class PlanetBase {
               mats.forEach((mat) => {
                 // Se o material for MeshStandardMaterial ou MeshPhysicalMaterial, ajustamos
                 if (mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial) {
-                  // Garante emissivo mínimo para visibilidade no espaço escuro
-                  if (!mat.emissive || mat.emissive.getHex() === 0x000000) {
-                    mat.emissive = new THREE.Color(this.data.visual.emissive || '#1A1A1A');
-                    mat.emissiveIntensity = 0.2;
+                  // Customizações premium exclusivas para a Terra para igualar à imagem de referência
+                  if (this.data.id === 'earth') {
+                    if (node.name.includes('TERRE')) {
+                      mat.metalness = 0.0;  // Remove aspecto cromado/metálico para revelar continentes e oceanos
+                      mat.roughness = 0.55; // Rugosidade média para brilho suave e fotorrealista
+                      
+                      // Super intensidade nas luzes noturnas das cidades!
+                      if (mat.emissiveMap) {
+                        mat.emissive = new THREE.Color('#ffffff'); // Garante que multiplique as cores originais da textura
+                        mat.emissiveIntensity = 4.5; // Faz as cidades brilharem intensamente no lado escuro!
+                      }
+                    } else if (node.name.includes('NUAGES')) {
+                      mat.metalness = 0.0;  // Nuvens não são metálicas
+                      mat.roughness = 0.95; // Rugosidade alta para deixar as nuvens foscas, macias e volumosas
+                      mat.color = new THREE.Color('#ffffff'); // Força a brancura total das nuvens
+                      
+                      // Reduz emissão indesejada para as nuvens não brilharem sozinhas no escuro
+                      mat.emissive = new THREE.Color('#000000');
+                      mat.emissiveIntensity = 0.0;
+                    }
+                  } else if (this.data.id === 'jupiter') {
+                    // Júpiter é um gigante gasoso, suas camadas de nuvens devem ser foscas e sem qualquer reflexo metálico
+                    mat.metalness = 0.0;  // Gases não são metálicos!
+                    mat.roughness = 0.85; // Rugosidade alta para dar aspecto aveludado de atmosfera gasosa densa
+                  } else {
+                    // Garante emissivo mínimo para visibilidade no espaço escuro para outros planetas
+                    if (!mat.emissive || mat.emissive.getHex() === 0x000000) {
+                      mat.emissive = new THREE.Color(this.data.visual.emissive || '#1A1A1A');
+                      mat.emissiveIntensity = 0.2;
+                    }
                   }
                   mat.needsUpdate = true;
                 }

@@ -116,7 +116,7 @@ export const PLANETS_DATA = [
       hasRings: false,
       ringsConfig: null,
       axialTilt: 23.5,
-      modelPath: '/models/earth.glb',
+      modelPath: '/models/earth3d.glb',
     },
     orbit: {
       distance: 38,
@@ -217,7 +217,7 @@ export const PLANETS_DATA = [
       hasRings: false,
       ringsConfig: null,
       axialTilt: 3.1,
-      modelPath: '/models/jupiter.glb',
+      modelPath: '/models/jupiter3d.glb',
     },
     orbit: {
       distance: 70,

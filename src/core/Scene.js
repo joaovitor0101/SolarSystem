@@ -12,10 +12,18 @@ export function initScene() {
   const height = window.innerHeight;
   const aspect = width / height;
 
-  // 1. Configuração da Câmera
+  // 1. Configuração da Câmera e Headlight (Luz do Observador)
   const camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 2000);
   camera.position.set(0, 80, 160);
   camera.lookAt(0, 0, 0);
+
+  // Adiciona uma luz direcional suave presa à câmera
+  // Isso garante que a face voltada para o usuário esteja sempre lindamente iluminada (fill light)
+  const headlight = new THREE.DirectionalLight(0xffffff, 1.2);
+  headlight.position.set(0, 0, 1); // Direcionada para frente em relação à câmera
+  camera.add(headlight);
+  scene.add(camera); // Obrigatório para renderizar luzes acopladas a objetos
+
 
   // 2. Criação do Canvas e do Renderer
   const canvas = document.createElement('canvas');
